@@ -1,4 +1,5 @@
 import { useState } from "react";
+import "./App.css";
 
 export default function App() {
   const [compMove, setCompmove] = useState(0);
@@ -32,18 +33,20 @@ export default function App() {
   }
 
   return (
-      <>
-      <h1>You : Computer</h1>
-      <h2>
-        {emojidata[userMove]} : {emojidata[compMove]}
-      </h2>
-      <h2>
-          {userscore} : {compscore}
-      </h2>
+  <div className="container">
+    <h1>You vs Computer</h1>
 
-      <button onClick={() => handleClick(0)}>:rock:</button>
-      <button onClick={() => handleClick(1)}>:page_facing_up:</button>
-      <button onClick={() => handleClick(2)}>:scissors:</button>
-  </> 
-  );
+    <div className="moves">
+      {emojidata[userMove]} : {emojidata[compMove]}
+    </div>
+
+    <div className="score">
+      {userscore} : {compscore}
+    </div>
+
+    <button onClick={() => handleClick(0)}>🪨 Rock</button>
+    <button onClick={() => handleClick(1)}>📄 Paper</button>
+    <button onClick={() => handleClick(2)}>✂️ Scissors</button>
+  </div>
+);
 }
